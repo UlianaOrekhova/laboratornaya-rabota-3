@@ -6,21 +6,21 @@ import (
 )
 
 type Node struct {
-	Item int
+	Item string
 	Next *Node
 }
 
 type SSpisok struct {
 	head *Node
 	tail *Node
-	a    int
+	a string
 }
 
 func NewSSpisok() *SSpisok {
 	return &SSpisok{}
 }
 
-func (s *SSpisok) findNode(value int) *Node {
+func (s *SSpisok) findNode(value string) *Node {
 	for current := s.head; current != nil; current = current.Next {
 		if current.Item == value {
 			return current
@@ -29,7 +29,7 @@ func (s *SSpisok) findNode(value int) *Node {
 	return nil
 }
 
-func (s *SSpisok) PushFront(value int) {
+func (s *SSpisok) PushFront(value string) {
 	newNode := &Node{Item: value, Next: s.head}
 	s.head = newNode
 	if s.tail == nil {
@@ -38,7 +38,7 @@ func (s *SSpisok) PushFront(value int) {
 	s.a++
 }
 
-func (s *SSpisok) PushBack(value int) {
+func (s *SSpisok) PushBack(value string) {
 	newNode := &Node{Item: value}
 	if s.head == nil {
 		s.head = newNode
@@ -50,7 +50,7 @@ func (s *SSpisok) PushBack(value int) {
 	s.a++
 }
 
-func (s *SSpisok) InsertBefore(target, value int) bool {
+func (s *SSpisok) InsertBefore(target, value string) bool {
 	current := s.findNode(target)
 	if current == nil {
 		return false
@@ -69,7 +69,7 @@ func (s *SSpisok) InsertBefore(target, value int) bool {
 	return true
 }
 
-func (s *SSpisok) InsertAfter(target, value int) bool {
+func (s *SSpisok) InsertAfter(target, value string) bool {
 	current := s.findNode(target)
 	if current == nil {
 		return false
@@ -83,7 +83,7 @@ func (s *SSpisok) InsertAfter(target, value int) bool {
 	return true
 }
 
-func (s *SSpisok) EraseValue(value int) bool {
+func (s *SSpisok) EraseValue(value string) bool {
 	var x *Node
 	current := s.head
 	for current != nil && current.Item != value {
@@ -136,7 +136,7 @@ func (s *SSpisok) EraseTail() (int, bool) {
 	return s.EraseAt(s.a - 1)
 }
 
-func (s *SSpisok) EraseBefore(target int) (int, bool) {
+func (s *SSpisok) EraseBefore(target string) (int, bool) {
 	current := s.findNode(target)
 	if current == nil || current == s.head {
 		return 0, false
@@ -157,7 +157,7 @@ func (s *SSpisok) EraseBefore(target int) (int, bool) {
 	return value, true
 }
 
-func (s *SSpisok) EraseAfter(target int) (int, bool) {
+func (s *SSpisok) EraseAfter(target string) (int, bool) {
 	current := s.findNode(target)
 	if current == nil || current.Next == nil {
 		return 0, false
@@ -183,7 +183,7 @@ func (s *SSpisok) GetAt(index int) (int, bool) {
 	return current.Item, true
 }
 
-func (s *SSpisok) Contains(value int) bool {
+func (s *SSpisok) Contains(value string) bool {
 	return s.findNode(value) != nil
 }
 
