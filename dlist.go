@@ -6,7 +6,7 @@ import (
 )
 
 type DNode struct {
-	Item int
+	Item string
 	Next *DNode
 	Prev *DNode
 }
@@ -14,14 +14,14 @@ type DNode struct {
 type DSpisok struct {
 	head *DNode
 	tail *DNode
-	a    int
+	a string
 }
 
 func NewDSpisok() *DSpisok {
 	return &DSpisok{}
 }
 
-func (d *DSpisok) findNode(value int) *DNode {
+func (d *DSpisok) findNode(value string) *DNode {
 	for current := d.head; current != nil; current = current.Next {
 		if current.Item == value {
 			return current
@@ -30,7 +30,7 @@ func (d *DSpisok) findNode(value int) *DNode {
 	return nil
 }
 
-func (d *DSpisok) PushFront(value int) {
+func (d *DSpisok) PushFront(value string) {
 	newNode := &DNode{Item: value, Next: d.head}
 	if d.head != nil {
 		d.head.Prev = newNode
@@ -41,7 +41,7 @@ func (d *DSpisok) PushFront(value int) {
 	d.a++
 }
 
-func (d *DSpisok) PushBack(value int) {
+func (d *DSpisok) PushBack(value string) {
 	newNode := &DNode{Item: value, Prev: d.tail}
 	if d.tail != nil {
 		d.tail.Next = newNode
@@ -52,7 +52,7 @@ func (d *DSpisok) PushBack(value int) {
 	d.a++
 }
 
-func (d *DSpisok) InsertBefore(target, value int) bool {
+func (d *DSpisok) InsertBefore(target, value string) bool {
 	current := d.findNode(target)
 	if current == nil {
 		return false
@@ -68,7 +68,7 @@ func (d *DSpisok) InsertBefore(target, value int) bool {
 	return true
 }
 
-func (d *DSpisok) InsertAfter(target, value int) bool {
+func (d *DSpisok) InsertAfter(target, value string) bool {
 	current := d.findNode(target)
 	if current == nil {
 		return false
@@ -84,7 +84,7 @@ func (d *DSpisok) InsertAfter(target, value int) bool {
 	return true
 }
 
-func (d *DSpisok) EraseValue(value int) bool {
+func (d *DSpisok) EraseValue(value string) bool {
 	current := d.findNode(value)
 	if current == nil {
 		return false
@@ -142,7 +142,7 @@ func (d *DSpisok) EraseTail() (int, bool) {
 	return d.EraseAt(d.a - 1)
 }
 
-func (d *DSpisok) EraseBefore(target int) (int, bool) {
+func (d *DSpisok) EraseBefore(target string) (int, bool) {
 	current := d.findNode(target)
 	if current == nil || current.Prev == nil {
 		return 0, false
@@ -159,7 +159,7 @@ func (d *DSpisok) EraseBefore(target int) (int, bool) {
 	return value, true
 }
 
-func (d *DSpisok) EraseAfter(target int) (int, bool) {
+func (d *DSpisok) EraseAfter(target string) (int, bool) {
 	current := d.findNode(target)
 	if current == nil || current.Next == nil {
 		return 0, false
@@ -195,7 +195,7 @@ func (d *DSpisok) GetAt(index int) (int, bool) {
 	return current.Item, true
 }
 
-func (d *DSpisok) Contains(value int) bool {
+func (d *DSpisok) Contains(value string) bool {
 	return d.findNode(value) != nil
 }
 
